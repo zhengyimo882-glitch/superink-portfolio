@@ -110,6 +110,8 @@
   modeLink.textContent=immersive?t('Quick read ↗','快速阅读 ↗'):t('Interactive ↗','互动展示 ↗');
   modeLink.setAttribute('aria-label',immersive?t('Return to the project case study','返回项目复盘'):t('Open the interactive project experience','打开项目互动展示'));
   nav.append(modeLink);
+  nav.querySelector('a[href="./#home"]')?.remove();
+  nav.querySelector('a[href*="Resume.pdf"]')?.remove();
   // Keep Home available even when the mobile navigation is collapsed.
   const home=document.createElement('a');home.className='project-home';home.href='./#home';home.textContent=t('← Home','← 首页');
   document.querySelector('.site-header .identity').after(home);
@@ -128,7 +130,8 @@
     canvas.addEventListener('pointermove',e=>{if(drawing){ctx.lineTo(...point(e));ctx.stroke();}});
     ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>drawing=false));
     preview.querySelector('button').addEventListener('click',resize);
-    const lab=document.getElementById('recognition');lab.hidden=false;lab.classList.add('case-live-lab');lab.id='case-lab';
+    const lab=document.getElementById('recognition');lab.hidden=false;
+    const evidence=lab.querySelector('#ink-evidence');if(evidence)study.querySelector('#case-decisions').append(evidence);lab.classList.add('case-live-lab');lab.id='case-lab';
     study.querySelector('#case-system').append(lab);
     lab.querySelector('.section-label').textContent=t('LIVE / FIVE STEPS','实时演示 / 五个步骤');
     lab.querySelector('h2').textContent=t('Live 5-Step Recognition Lab','实时五步识别实验室');

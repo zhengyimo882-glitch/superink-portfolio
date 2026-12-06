@@ -177,3 +177,13 @@ body.case-page .case-live-lab>.proof-copy{width:100%;max-width:none;opacity:1;tr
 body.case-page.reading-polish .case-lead-compact{padding-top:112px;padding-bottom:12px}
 body.case-page.reading-polish .case-lead-compact h1{font-size:46px}
 @media(max-width:760px){body.case-page.reading-polish .case-lead-compact{padding-top:120px}}
+
+body.case-page .site-header{grid-template-columns:minmax(140px,1fr) auto auto auto}
+body.case-page .site-header .project-home{grid-column:2;grid-row:1}
+body.case-page .site-header nav{grid-column:3}
+body.case-page .site-header .project-code{grid-column:4}
+body.case-page .case-live-lab .proof-copy>*,body.case-page .case-live-lab #ink-recognition-lab{opacity:1!important;visibility:visible!important;transform:none!important}
+body.case-page:not(.case-immersive) .case-video .video-play{top:22%}
+body.case-page.reading-polish .case-lead-compact .case-facts{padding:12px 16px}
+@media(max-width:1050px){body.case-page .site-header{grid-template-columns:minmax(90px,1fr) auto auto auto;gap:8px}body.case-page .site-header nav{grid-column:1/-1;grid-row:2}body.case-page .project-menu-toggle{grid-column:3;grid-row:1}body.case-page .site-header .project-home{font-size:13px}}
+@media(max-width:420px){body.case-page .site-header .identity .seal{display:none}body.case-page .site-header .identity strong{font-size:12px}}
