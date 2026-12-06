@@ -74,7 +74,7 @@
   lead.id = 'case-overview'; lead.className = 'case-section case-lead';
   lead.tabIndex=-1;
   const skip=document.createElement('a');skip.className='case-skip';skip.href='#case-overview';skip.textContent=t('Skip to project content','跳转到项目内容');document.body.prepend(skip);
-  lead.innerHTML = `<a class="case-back" href="./#projects">← ${t('All projects','全部项目')}</a><p class="case-eyebrow">${data.tag}</p><h1>${data.name}</h1><p class="case-pitch">${data.pitch}</p><p class="case-intro">${data.intro}</p><dl class="case-facts">${[[t('ROLE / TEAM','职责 / 团队'),data.role+' · '+t('1 person','1 人')],[t('DEVELOPMENT','开发时间'),data.period],[t('ENGINE / TOOLS','引擎 / 工具'),data.stack],[t('SCOPE','范围'),data.scope]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><div class="case-actions"><a class="case-primary" href="#${video.id}">${t('Watch gameplay','观看实机')} ↓</a><a href="#case-system">${t('Technical breakdown','技术拆解')} ↓</a><a href="${experienceURL}">${t('Interactive experience','进入互动体验')} ↗</a></div>`;
+  lead.innerHTML = `<p class="case-eyebrow">${data.tag}</p><h1>${data.name}</h1><p class="case-pitch">${data.pitch}</p><p class="case-intro">${data.intro}</p><dl class="case-facts">${[[t('ROLE / TEAM','职责 / 团队'),data.role+' · '+t('1 person','1 人')],[t('DEVELOPMENT','开发时间'),data.period],[t('ENGINE / TOOLS','引擎 / 工具'),data.stack],[t('SCOPE','范围'),data.scope]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><div class="case-actions"><a class="case-primary" href="#${video.id}">${t('Watch gameplay','观看实机')} ↓</a><a href="#case-system">${t('Technical breakdown','技术拆解')} ↓</a><a href="${experienceURL}">${t('Interactive experience','进入互动体验')} ↗</a></div>`;
   const study = document.createElement('section'); study.className = 'case-section case-study';
   study.innerHTML = `<section id="case-system" class="case-chapter"><p class="case-eyebrow">02 / ${t('SYSTEMS & OWNERSHIP','系统与职责')}</p><h2>${data.systemTitle}</h2><p class="case-intro">${data.systemIntro}</p><ol class="case-pipeline">${data.steps.map(([a,b],i)=>`<li><span>0${i+1}</span><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol><div class="case-ownership"><h3>${t('What I built','我负责的内容')}</h3><p>${data.own}</p><p>${data.boundary}</p></div></section><section id="case-decisions" class="case-chapter"><p class="case-eyebrow">03 / ${t('DESIGN TRADEOFFS','设计取舍')}</p><h2>${t('The choices behind the prototype.','开发中做过哪些取舍？')}</h2><div class="case-decisions">${data.decisions.map(([a,b,c,d])=>`<article><h3>${a}</h3><dl><dt>${t('Problem','问题')}</dt><dd>${b}</dd><dt>${t('Decision','决策')}</dt><dd>${c}</dd><dt>${t('Cost / open question','取舍与待验证问题')}</dt><dd>${d}</dd></dl></article>`).join('')}</div></section><section id="case-validation" class="case-chapter"><p class="case-eyebrow">04 / ${t('VALIDATION & ITERATION','验证与迭代')}</p><h2>${t('What the prototype demonstrates.','做到了哪一步，还要验证什么？')}</h2><div class="case-validation"><article><h3>${t('Implemented & checked','已实现与验证')}</h3><p>${data.evidence}</p></article><article><h3>${t('Iteration','迭代')}</h3><p>${data.iteration}</p></article><article><h3>${t('Next validation','下一步验证')}</h3><p>${data.next}</p></article></div></section>`;
   root.prepend(lead); lead.after(video); video.after(study);
@@ -103,13 +103,40 @@
   end.innerHTML=`<p class="case-eyebrow">${t('CONTINUE EXPLORING','继续了解')}</p><h2>${t('More work. Same designer.','再看看其他作品。')}</h2><div class="case-actions"><a href="./#about">${t('About Yimo','关于郑以墨')} ↗</a><a href="./assets/Yimo-Zheng-Resume.pdf?v=20261124-2" target="_blank" rel="noopener">${t('Resume','简历')} ↗</a><a href="mailto:zhengyimo882@gmail.com">${t('Contact','联系')} ↗</a></div>`;
   end.append(document.querySelector('.project-selector'));root.append(end);
   const nav=document.querySelector('.site-header nav');
-  nav.innerHTML=`<a href="./#projects">${t('Work','作品')}</a>${[['case-overview','Overview','概况'],[video.id,'Gameplay','实机'],['case-system','Systems','系统'],['case-decisions','Decisions','取舍'],['case-validation','Validation','验证'],['case-experience','Experience','体验']].map(([id,en,zh])=>`<a href="#${id}">${t(en,zh)}</a>`).join('')}<a href="./assets/Yimo-Zheng-Resume.pdf?v=20261124-2" target="_blank" rel="noopener">${t('Resume','简历')} ↗</a>`;
+  nav.innerHTML=`<a href="./#home">${t('Home','首页')}</a>${[['case-overview','Overview','概况'],[video.id,'Gameplay','实机'],['case-system','Systems','系统'],['case-decisions','Decisions','取舍'],['case-validation','Validation','验证'],['case-experience','Experience','体验']].map(([id,en,zh])=>`<a href="#${id}">${t(en,zh)}</a>`).join('')}<a href="./assets/Yimo-Zheng-Resume.pdf?v=20261124-2" target="_blank" rel="noopener">${t('Resume','简历')} ↗</a>`;
   document.querySelector('footer a[href="#about"]')?.setAttribute('href','./#about');
   const modeLink=document.createElement('a');modeLink.className='case-mode-link';
   modeLink.href=immersive?readURL:experienceURL;
   modeLink.textContent=immersive?t('Quick read ↗','快速阅读 ↗'):t('Interactive ↗','互动展示 ↗');
   modeLink.setAttribute('aria-label',immersive?t('Return to the project case study','返回项目复盘'):t('Open the interactive project experience','打开项目互动展示'));
   nav.append(modeLink);
+  // Keep Home available even when the mobile navigation is collapsed.
+  const home=document.createElement('a');home.className='project-home';home.href='./#home';home.textContent=t('← Home','← 首页');
+  document.querySelector('.site-header .identity').after(home);
+  if(!relic && !immersive){
+    lead.classList.add('case-lead-compact');
+    const copy=document.createElement('div');copy.className='case-lead-copy';
+    while(lead.firstChild)copy.append(lead.firstChild);lead.append(copy);
+    const preview=document.createElement('aside');preview.className='case-draw-preview';
+    preview.innerHTML=`<p>${t('DRAW YOUR FIRST STROKE','从第一笔开始')}</p><canvas aria-label="${t('Optional sketch canvas','可选的绘画画布')}"></canvas><div><button type="button">${t('Clear','清空')}</button><a href="${experienceURL}">${t('Explore drawing to weapon','体验笔画生成武器')}</a></div>`;
+    lead.append(preview);
+    const canvas=preview.querySelector('canvas'),ctx=canvas.getContext('2d');let drawing=false;
+    const resize=()=>{const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.scale(d,d);ctx.strokeStyle='#a8dfce';ctx.lineWidth=3;ctx.lineCap='round';};
+    new ResizeObserver(resize).observe(canvas);
+    const point=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+    canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drawing=true;canvas.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...point(e));});
+    canvas.addEventListener('pointermove',e=>{if(drawing){ctx.lineTo(...point(e));ctx.stroke();}});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>drawing=false));
+    preview.querySelector('button').addEventListener('click',resize);
+    const lab=document.getElementById('recognition');lab.hidden=false;lab.classList.add('case-live-lab');lab.id='case-lab';
+    study.querySelector('#case-system').append(lab);
+    lab.querySelector('.section-label').textContent=t('LIVE / FIVE STEPS','实时演示 / 五个步骤');
+    lab.querySelector('h2').textContent=t('Live 5-Step Recognition Lab','实时五步识别实验室');
+    const callout=document.createElement('a');callout.className='case-lab-link';callout.href='#case-lab';
+    callout.innerHTML=`<strong>${t('Live 5-Step Recognition Lab','实时五步识别实验室')}</strong><span>${t('Draw, then inspect capture → normalize → resample → compare → tier.','亲手绘制，查看采集、归一化、重采样、匹配和分级。')}</span>`;
+    copy.append(callout);
+    const labNav=document.createElement('a');labNav.href='#case-lab';labNav.textContent=t('Live Lab','识别实验室');nav.insertBefore(labNav,nav.querySelector('.case-mode-link'));
+  }
   if(immersive)window.layoutProjectExperience?.({root,lead,study,video,experience,end,nav,relic,t,experienceId});
   document.querySelector('.identity > span > small').textContent=data.name+' · '+(immersive?t('INTERACTIVE','互动展示'):t('CASE STUDY','项目复盘'));
   if(location.hash==='#about')location.replace('./#about');

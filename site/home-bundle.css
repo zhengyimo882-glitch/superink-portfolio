@@ -16,6 +16,9 @@ html[lang="zh-CN"] .name-dot{display:none}
 
 #name .person-name{color:var(--text)}
 
+/* Recruitment information stays readable without duplicating resume actions. */
+.hiring-line{font-size:16px;color:var(--teal);max-width:640px;margin:20px 0 0}.work-copy .work-period{font-size:14px;color:var(--muted);margin:8px 0}.about-evidence-list{display:grid;gap:18px;margin:24px 0}.about-evidence-list article{border-top:1px solid var(--line);padding-top:16px}.about-evidence-list h3{font-size:16px;line-height:1.5;margin:0 0 7px;font-weight:500}.contact-links{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.home-header nav,.home-actions,.work-links,.about-links{font-size:14px}.intro-description,.home-about p:not(.eyebrow){font-size:16px}.home-footer{gap:20px;flex-wrap:wrap;font-size:14px}
+
 /* Lighting and material, rather than decorative symbols, define the reading space. */
 body.reading-polish{--reading-tint:119,211,193;--reading-edge:#9ddfcb;isolation:isolate;}
 body.reading-polish.viewing-relic,body.reading-polish[data-preview="relic"]{--reading-tint:203,162,100;--reading-edge:#e5c58c;}

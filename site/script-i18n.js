@@ -223,7 +223,9 @@
     });
   }
   addEventListener('load', () => {
-    const saved = Number(sessionStorage.getItem('portfolio-scroll'));
+    const stored = sessionStorage.getItem('portfolio-scroll');
+    if (stored === null) return;
+    const saved = Number(stored);
     if (!Number.isFinite(saved)) return;
     sessionStorage.removeItem('portfolio-scroll');
     requestAnimationFrame(() => requestAnimationFrame(() => scrollTo({ top: saved, behavior: 'instant' })));

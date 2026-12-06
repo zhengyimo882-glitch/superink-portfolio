@@ -15,3 +15,6 @@ html[lang="zh-CN"] .name-dot{display:none}
 @media(max-width:600px){.home-brand .person-name{gap:.2em}.home-brand strong{font-size:14px}.home-brand .person-roman{font-size:10px}}
 
 #name .person-name{color:var(--text)}
+
+/* Recruitment information stays readable without duplicating resume actions. */
+.hiring-line{font-size:16px;color:var(--teal);max-width:640px;margin:20px 0 0}.work-copy .work-period{font-size:14px;color:var(--muted);margin:8px 0}.about-evidence-list{display:grid;gap:18px;margin:24px 0}.about-evidence-list article{border-top:1px solid var(--line);padding-top:16px}.about-evidence-list h3{font-size:16px;line-height:1.5;margin:0 0 7px;font-weight:500}.contact-links{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.home-header nav,.home-actions,.work-links,.about-links{font-size:14px}.intro-description,.home-about p:not(.eyebrow){font-size:16px}.home-footer{gap:20px;flex-wrap:wrap;font-size:14px}

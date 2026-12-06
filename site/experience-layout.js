@@ -33,7 +33,7 @@ window.layoutProjectExperience = ({root,lead,study,video,experience,end,nav,reli
   // Links to video or removed chapters still have a destination in the reading view.
   document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);if(removed.includes(id))a.href=readURL+(id===video.id?'#'+id:'#case-system');});
   const mode=nav.querySelector('.case-mode-link');
-  nav.innerHTML=`<a href="./#projects">${t('Work','作品')}</a>${route.map(([id,en,zh])=>`<a href="#${id}">${t(en,zh)}</a>`).join('')}`;
+  nav.innerHTML=`<a href="./#home">${t('Home','首页')}</a>${route.map(([id,en,zh])=>`<a href="#${id}">${t(en,zh)}</a>`).join('')}`;
   if(mode)nav.append(mode);
   // Keep the existing selector available to its event handlers, without another full-page outro.
   const selector=end.querySelector('.project-selector');if(selector)selector.hidden=true;
