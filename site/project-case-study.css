@@ -10,6 +10,8 @@ body.case-page .site-header nav .case-mode-link{border:1px solid var(--case-line
 .case-skip:focus{transform:none;}.case-video-external{font-size:13px;color:var(--case-accent);display:inline-block;padding:10px 0;}
 body.case-page [hidden]{display:none!important;}
 body.case-page .case-section,body.case-page .case-video{position:relative;z-index:2;width:min(1160px,calc(100% - 80px));margin:0 auto;padding:0;color:var(--case-text);font-family:var(--sans,Arial,sans-serif);transform:none;perspective:none;opacity:1;}
+/* Keep chapter anchor jumps on the page instead of scrolling the study itself. */
+body.case-page .case-study{overflow:visible;}
 body.case-page .case-lead{padding:122px 0 28px;}
 .case-back{display:inline-block;font-size:12px;color:var(--case-muted);margin-bottom:26px;}
 body.case-page .case-eyebrow{font:11px/1.6 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--case-accent);margin:0 0 12px;}

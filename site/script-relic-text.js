@@ -8,11 +8,16 @@
   target.classList.toggle('rr-ink-visible',isIntersecting && document.body.classList.contains('viewing-relic'));
  }),{threshold:0.15});
  const excluded='.case-section,.case-video,rr-ink-run,script,style,iframe,svg,canvas,.rr-art-narration,[aria-hidden="true"]';
+ const chineseWords=typeof Intl.Segmenter==='function' ? new Intl.Segmenter('zh',{granularity:'word'}) : null;
+ function textParts(text){
+  if (!/\p{Script=Han}/u.test(text)) return text.split(/(\s+)/);
+  return chineseWords ? Array.from(chineseWords.segment(text), part=>part.segment) : Array.from(text);
+ }
  function wrap(node){
   const run=document.createElement('rr-ink-run');
   const title=Boolean(node.parentElement.closest('h1,h2,h3,h4,h5,h6'));
   run.className=title?'rr-ink-title':'rr-ink-small';
-  node.textContent.split(/(\s+)/).forEach((text,w)=>{
+  textParts(node.textContent).forEach((text,w)=>{
    if(!text.trim()){run.append(document.createTextNode(text));return;}
    const word=document.createElement('rr-ink-word');word.style.setProperty('--ink-delay',`${Math.min(w*.0125,.225)}s`);
    const base=document.createElement('rr-ink-base');base.textContent=text;word.append(base);
