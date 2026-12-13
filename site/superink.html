@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en" data-project="superink">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f4e9">
+    <meta name="description" content="A solo Unity prototype exploring drawing recognition, player feedback and the choices behind the design.">
+    <title>SuperInk — Yimo Zheng</title>
+    <link rel="icon" href="./assets/portfolio-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./project-bundle.css?v=0f3a48cd88b3">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- share:start -->
+<link rel="canonical" href="https://zhengyimo882-glitch.github.io/superink-portfolio/superink.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yimo Zheng">
+<meta property="og:title" content="SuperInk — Yimo Zheng">
+<meta property="og:description" content="A solo Unity prototype exploring drawing recognition, player feedback and the choices behind the design.">
+<meta property="og:url" content="https://zhengyimo882-glitch.github.io/superink-portfolio/superink.html">
+<meta property="og:image" content="https://zhengyimo882-glitch.github.io/superink-portfolio/assets/superink-cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="SuperInk gameplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SuperInk — Yimo Zheng">
+<meta name="twitter:description" content="A solo Unity prototype exploring drawing recognition, player feedback and the choices behind the design.">
+<meta name="twitter:image" content="https://zhengyimo882-glitch.github.io/superink-portfolio/assets/superink-cover.png">
+<meta name="twitter:image:alt" content="SuperInk gameplay">
+<!-- share:end -->
+</head>
+  <body>
+    <div class="cursor" aria-hidden="true"><i></i></div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <header class="site-header">
+      <a class="identity" href="./#home" aria-label="Yimo Zheng, home">
+        <span class="seal" aria-hidden="true">YZ</span>
+        <span><strong><span class="person-name" data-person-name><span class="person-primary">Yimo Zheng</span><small class="person-roman" lang="en" translate="no" hidden>Yimo Zheng</small></span></strong><small>Gameplay + Technical Design</small></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#proof">Gameplay</a>
+        <a href="#intent">Intent</a>
+        <a href="#experience">Experience</a>
+        <a href="#recognition">Outcomes</a>
+      </nav>
+      <span class="project-code"><span data-project-code>SUPERINK / 01</span><button class="language-toggle" type="button" data-i18n-control aria-label="切换为中文">中文</button></span>
+    </header>
+
+    <main>
+      <section id="ink-studio" aria-labelledby="studio-title">
+        <div class="studio-pin">
+          <div class="studio-heading">
+            <h1 id="studio-title" aria-label="SuperInk">
+              <span class="studio-title-depth" aria-hidden="true">SuperInk</span>
+              <span class="studio-title-outline" aria-hidden="true">SuperInk</span>
+              <span class="studio-title-face" aria-hidden="true">SuperInk</span>
+              <span class="studio-title-light" aria-hidden="true">SuperInk</span>
+            </h1>
+            <p data-studio-hint aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <canvas class="studio-canvas" tabindex="0" aria-label="SuperInk drawing and model viewer"></canvas>
+          <div class="studio-controls"><button type="button" data-studio-reset>Redraw</button><button type="button" data-studio-next>Preview model ↓</button></div>
+        </div>
+      </section>
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <canvas id="brush-canvas" aria-hidden="true"></canvas>
+        <div class="paper-grain" aria-hidden="true"></div>
+
+        <div class="ink-reserve" aria-live="polite">
+          <div class="reserve-label">
+            <span>Creation ink</span>
+            <strong id="ink-percent">100%</strong>
+          </div>
+          <div class="reserve-track"><span id="reserve-fill"></span></div>
+        </div>
+
+        <div class="hero-title-wrap">
+          <p class="hero-index"><i></i> Player input detected / move to create</p>
+          <h1 id="hero-title" aria-label="SuperInk">
+            <span class="title-ghost" aria-hidden="true">SuperInk</span>
+            <span class="title-fill" id="title-fill">SuperInk</span>
+            <span class="completion-fx" aria-hidden="true">
+              <span class="completion-echo echo-a">SuperInk</span>
+              <span class="completion-echo echo-b">SuperInk</span>
+              <span class="completion-echo echo-c">SuperInk</span>
+              <i class="completion-scan"></i>
+              <span class="weapon-rig" aria-hidden="true">
+                <svg class="fps-pistol" viewBox="0 0 90 50" role="presentation">
+                  <path class="pistol-outline" d="M5 13H76V21H43L38 25H29L23 43H13L17 21H5Z"></path>
+                  <path class="pistol-detail" d="M10 17H68M29 21c0 5 4 8 9 6"></path>
+                </svg>
+                <span class="muzzle-flash">
+                  <i></i><i></i><i></i><b></b>
+                  <em></em><em></em><em></em><em></em>
+                </span>
+              </span>
+              <i class="completion-underline"></i>
+              <i class="completion-reticle"></i>
+            </span>
+          </h1>
+          <div class="hero-statement">
+            <strong>Draw the weapon.<br>Shape the fight.</strong>
+            <p>SuperInk is a systemic FPS prototype where player-designed drawings become temporary combat objects.</p>
+          </div>
+        </div>
+
+        <div class="creation-status">
+          <span id="creation-step">01 / MOVE YOUR MOUSE</span>
+          <div class="creation-score"><i id="creation-dot"></i><strong id="creation-output">000</strong><small>CREATION</small></div>
+        </div>
+
+        <button class="reset-ink" id="reset-ink" type="button">Reset canvas ↺</button>
+        <a class="enter-site" href="#intent"><span>Enter the system</span><i>↓</i></a>
+      </section>
+
+      <section class="intent-section" id="intent" aria-labelledby="intent-title">
+        <div class="section-label"><span>02</span> Design intent</div>
+        <div class="intent-heading">
+          <h2 id="intent-title">Can mouse control become a form of <em>creation?</em></h2>
+          <p>Rather than only a tool for aiming.</p>
+        </div>
+        <div class="intent-body">
+          <p>Players design their own visual patterns, reproduce them under pressure, and watch the game translate their input into physical weapons.</p>
+          <blockquote>
+            <span>I designed it.</span>
+            <span>I drew it.</span>
+            <span>I fought with it.</span>
+          </blockquote>
+          <p>A successful drawing does not end at recognition. It creates a weapon that immediately returns the player to FPS combat, where positioning, ammunition management, trigger discipline, movement, teamwork, and tactical planning still determine the outcome.</p>
+          <p>When that self-created weapon eliminates an enemy, combat feedback amplifies the satisfaction of drawing it. The player experiences the consequence of something they personally brought into existence.</p>
+        </div>
+      </section>
+
+      <section class="experience-section" id="experience" aria-labelledby="experience-title">
+        <div class="fps-section-hud ammo-hud" aria-hidden="true">
+          <b>INK AMMO</b><strong>04 / 17</strong>
+          <span><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="experience-heading">
+          <div class="section-label light"><span>03</span> The core experience</div>
+          <h2 id="experience-title">Control becomes visible.</h2>
+          <p>Every layer of play changes because the player made the mark.</p>
+        </div>
+
+        <div class="principle-grid">
+          <article>
+            <span>01 / AUTHORSHIP</span>
+            <h3>Player Authorship</h3>
+            <p>Players create their own visual patterns instead of choosing only from predetermined weapon icons. Each pattern becomes a personal combat signature that can be practiced and refined.</p>
+          </article>
+          <article>
+            <span>02 / MASTERY</span>
+            <h3>Mouse Mastery Made Visible</h3>
+            <p>Stroke structure, accuracy, and similarity influence the reliability and formation quality of each generated weapon.</p>
+          </article>
+          <article>
+            <span>03 / CONSEQUENCE</span>
+            <h3>Creation With Consequence</h3>
+            <p>Generated weapons are powerful but temporary. Ink, ammunition, and durability force the player to decide when creation is worth the cost.</p>
+          </article>
+          <article>
+            <span>04 / COMBAT</span>
+            <h3>Still an FPS</h3>
+            <p>Creation expands the player’s options, but never replaces positioning, aim, ammunition control, trigger discipline, timing, coordination, or strategy.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="proof-section video-proof" id="proof" aria-label="SuperInk gameplay demo">
+        <div class="video-column">
+          <div class="video-frame">
+            <div class="video-top"><span>SUPERINK_GAMEPLAY.MP4</span><span>PLAYBACK / 01</span></div>
+            <div class="video-player" id="video-player">
+              <img
+                src="./assets/superink-gameplay-preview.webp"
+                alt="SuperInk gameplay demo thumbnail"
+                loading="lazy"
+              >
+              <button
+                class="video-play"
+                id="video-play"
+                type="button"
+                aria-label="Play SuperInk gameplay demo"
+              >
+                <i aria-hidden="true"></i>
+                <span>Play gameplay demo</span>
+                <small id="video-play-note">YouTube</small>
+              </button>
+              <div class="video-combat-hud" aria-hidden="true">
+                <span class="video-reticle"><i></i><b></b></span>
+                <strong>INK-04 / STABLE</strong>
+                <small>RANGE 18.7M</small>
+                <em>REC</em>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="proof-section recognition-section" id="recognition" aria-labelledby="recognition-title">
+        <div class="fps-section-hud range-hud" aria-hidden="true">
+          <span class="hud-corners"></span>
+          <b>TARGET / CREATION</b>
+          <small>RANGE 12.4M · TRACKING</small>
+          <i></i>
+        </div>
+        <div class="proof-copy">
+          <div class="section-label"><span>06</span> Recognition outcomes</div>
+          <h2 id="recognition-title">Draw the signal. See what survives.</h2>
+          <p>Trace the reference pattern. The system captures your strokes, normalizes the shape, and converts geometric similarity into weapon behavior.</p>
+
+          <div class="recognition-lab" id="ink-recognition-lab">
+            <div class="lab-status-bar">
+              <strong>INK RECOGNITION LAB // LIVE INPUT</strong>
+              <span id="lab-status" aria-live="polite">AWAITING STROKE</span>
+            </div>
+
+            <div class="lab-layout">
+              <div class="lab-input-column">
+                <div class="lab-canvas-shell">
+                  <div class="lab-field-labels" aria-hidden="true">
+                    <span>REFERENCE / WEAPON PATTERN 01</span>
+                    <small>DRAW INSIDE THE FIELD</small>
+                  </div>
+                  <canvas
+                    id="recognition-canvas"
+                    aria-label="Draw a pattern for geometric weapon recognition"
+                  ></canvas>
+                  <div class="lab-canvas-grid" aria-hidden="true"></div>
+                </div>
+
+                <ol class="lab-pipeline" aria-label="Recognition pipeline">
+                  <li data-lab-stage="capture">CAPTURE</li>
+                  <li data-lab-stage="normalize">NORMALIZE</li>
+                  <li data-lab-stage="resample">RESAMPLE</li>
+                  <li data-lab-stage="compare">COMPARE</li>
+                  <li data-lab-stage="tier">TIER</li>
+                </ol>
+
+                <div class="lab-controls">
+                  <button id="lab-clear" type="button" disabled>CLEAR</button>
+                  <button id="lab-analyze" class="lab-primary-action" type="button" disabled>ANALYZE DRAWING</button>
+                  <button id="lab-reference" type="button" aria-pressed="true">SHOW REFERENCE</button>
+                </div>
+              </div>
+
+              <div class="lab-result" id="lab-result" data-tier="idle">
+                <div class="lab-result-readout" aria-live="polite" aria-atomic="true">
+                  <div class="lab-grade">
+                    <span>TIER</span>
+                    <strong id="lab-grade">—</strong>
+                  </div>
+                  <div class="lab-score">
+                    <span>GEOMETRIC MATCH</span>
+                    <strong id="lab-score">--</strong><small>/ 100</small>
+                  </div>
+                </div>
+
+                <div class="lab-weapon-formation" aria-hidden="true">
+                  <span class="lab-scan"></span>
+                  <svg viewBox="0 0 360 210" role="presentation">
+                    <path class="formation-path formation-main" pathLength="1" d="M48 66H264Q294 66 310 88Q292 111 257 115H214L198 170H137L153 114H48Z"></path>
+                    <path class="formation-path formation-detail" pathLength="1" d="M74 88H248M153 114Q168 133 198 126M264 66L287 79"></path>
+                    <path class="formation-crack" pathLength="1" d="M211 114L229 130L213 143L232 157"></path>
+                  </svg>
+                  <span class="lab-collapse-mark">INK COLLAPSE</span>
+                  <span class="lab-jam-risk">JAM RISK</span>
+                </div>
+
+                <div class="lab-result-copy" aria-live="polite" aria-atomic="true">
+                  <span id="lab-result-name">NO CREATION</span>
+                  <p id="lab-result-description">Draw the reference signal, then analyze the captured geometry.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="lab-disclaimer">Simplified browser demonstration of the recognition pipeline used in SuperInk.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="continuous-project-surface">
+      <section class="combat-story" id="combat-story" aria-labelledby="combat-story-title">
+        <header class="story-intro">
+          <div class="section-label light"><span>05</span> From creation to capture</div>
+          <h2 id="combat-story-title">A mark only matters when it enters the fight.</h2>
+          <p>Scroll through the combat sequence.</p>
+        </header>
+
+        <div class="story-stack">
+          <div class="story-sticky">
+            <div class="story-status" aria-hidden="true">
+              <span>COMBAT SEQUENCE</span>
+              <strong><b>01</b> / 04</strong>
+              <i></i><i></i><i></i><i></i>
+            </div>
+
+            <article class="story-card" data-story-card>
+              <img loading="lazy" decoding="async" src="./assets/weapon-manifest.webp" alt="Concept visualization of a weapon forming from liquid ink beside a futuristic character.">
+              <div class="story-shade" aria-hidden="true"></div>
+              <div class="story-copy">
+                <span>01 — MANIFEST</span>
+                <h3>A DRAWING BECOMES FIREPOWER.</h3>
+                <p>Ink transforms a player-authored pattern into a temporary physical weapon. Drawing quality influences its stability, ammunition, and reliability—making mouse control visible through gameplay.</p>
+              </div>
+            </article>
+
+            <article class="story-card" data-story-card>
+              <img loading="lazy" decoding="async" src="./assets/advance-to-objective.webp" alt="Concept visualization of a futuristic character running toward an illuminated objective while carrying a calligraphy brush.">
+              <div class="story-shade" aria-hidden="true"></div>
+              <div class="story-copy">
+                <span>02 — ADVANCE</span>
+                <h3>CREATION ONLY MATTERS IF YOU CAN TAKE IT INTO THE FIGHT.</h3>
+                <p>After generating a weapon, the player must read the battlefield, manage distance, and decide when to push toward the objective.</p>
+              </div>
+            </article>
+
+            <article class="story-card" data-story-card>
+              <img loading="lazy" decoding="async" src="./assets/slide-engage.webp" alt="Concept visualization of a futuristic character sliding through a combat space toward a generated weapon.">
+              <div class="story-shade" aria-hidden="true"></div>
+              <div class="story-copy">
+                <span>03 — ENGAGE</span>
+                <h3>EXPRESSION DOES NOT REPLACE FPS MASTERY.</h3>
+                <p>Movement, aim, ammunition control, trigger discipline, and timing determine whether a self-created weapon can become a real combat advantage.</p>
+              </div>
+            </article>
+
+            <article class="story-card" data-story-card>
+              <img loading="lazy" decoding="async" src="./assets/objective-inscribe.webp" alt="Concept visualization of a futuristic calligrapher painting an illuminated objective structure.">
+              <div class="story-shade" aria-hidden="true"></div>
+              <div class="story-copy">
+                <span>04 — INSCRIBE</span>
+                <h3>OBJECTIVES ARE CAPTURED BY WRITING ON THEM.</h3>
+                <p>Instead of passively standing inside a capture zone, players expose themselves to draw directly onto the objective—turning positioning, protection, and teamwork into visible territorial control.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="loop-section" id="loop" aria-labelledby="loop-title">
+        <div class="fps-section-hud tactical-hud" aria-hidden="true">
+          <b>TACTICAL LOOP</b>
+          <small>07 ACTION NODES / LIVE</small>
+          <span><i></i><i></i><i></i></span>
+        </div>
+        <div>
+          <div class="section-label light"><span>04</span> Core loop</div>
+          <h2 id="loop-title">Every stage returns control to the player.</h2>
+        </div>
+        <ol>
+          <li><span>01</span>Design</li><li><span>02</span>Draw</li><li><span>03</span>Recognize</li>
+          <li><span>04</span>Generate</li><li><span>05</span>Fight</li><li><span>06</span>Recover Ink</li>
+          <li><span>07</span>Adapt</li>
+        </ol>
+        <p>The drawing is theirs. The decision is theirs. The consequences are theirs.</p>
+      </section>
+      </div>
+
+      <section class="legacy-section si-space-section" id="about" aria-labelledby="legacy-title">
+        <div class="legacy-content">
+          <div class="section-label"><span>PROFILE / 03</span> Behind the systems</div>
+          <div class="about-hero">
+            <div class="about-intro">
+              <p class="about-name"><span class="person-name" data-person-name><span class="person-primary">Yimo Zheng</span><small class="person-roman" lang="en" translate="no" hidden>Yimo Zheng</small></span></p>
+              <p class="about-role">Gameplay + Technical Designer</p>
+              <h2 id="legacy-title">I turn player ideas <em>into playable systems.</em></h2>
+              <p class="about-summary">I study Computer Science at UW–Madison and build independent games. My work connects player input, readable feedback, and the rules that make a mechanic worth exploring.</p>
+              <div class="about-links">
+                <a href="mailto:zhengyimo882@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/zhengyimo882-glitch" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="about-portrait">
+              <div class="about-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="./assets/yimo-portrait-cutout.png" alt="Portrait of Yimo Zheng" loading="lazy" width="1023" height="1537">
+              <figcaption><span class="about-signal" aria-hidden="true"></span> MADISON, WI <span>DESIGN / BUILD / PLAYTEST</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="legacy-meta about-education">
+            <div><span class="about-kicker">Education</span><h3>University of Wisconsin–Madison</h3><p>B.S. in Computer Science · Expected May 2028</p></div>
+            <div class="about-gpa"><strong>3.6 <small>/ 4.0</small></strong><span>GPA</span></div>
+            <p class="about-coursework">Computer graphics · Game engines · Object-oriented programming</p>
+          </div>
+
+          <div class="about-section-heading"><span class="about-kicker">01 / What I bring</span><h3>Design decisions. Working systems.</h3></div>
+          <div class="resume-highlights">
+            <article>
+              <span>01 / SYSTEMS DESIGN</span><h3>Make the input matter.</h3>
+              <p>In SuperInk, drawing recognition, ink cost, temporary weapons, and depletion form one combat loop. I designed and implemented the recognition, ink economy, and weapon generation around Akila’s FPS foundation.</p>
+              <div class="about-evidence"><b>SuperInk</b><span>Unity 6 / C# / URP</span></div>
+            </article>
+            <article>
+              <span>02 / INTERACTION DESIGN</span><h3>Build tension through rules.</h3>
+              <p>In One More Relic, I built a six-state supernatural encounter loop and mouse-directed lighting with wall occlusion. Movement and visibility shape discovery, while a two-item carry limit gives each find a cost.</p>
+              <div class="about-evidence"><b>One More Relic</b><span>Phaser 3 / TypeScript / WebGL</span></div>
+            </article>
+            <article>
+              <span>03 / PROTOTYPE &amp; ITERATE</span><h3>Find the smallest playable proof.</h3>
+              <p>After mentor scope reviews, I cut SuperInk’s multiplayer and full character roster to focus the vertical slice. I checked recognition with eight Unity EditMode cases and verified gameplay through manual playtests.</p>
+              <div class="about-evidence"><b>Scope → Build → Playtest</b><span>Iteration with evidence</span></div>
+            </article>
+          </div>
+
+          <div class="about-section-heading"><span class="about-kicker">02 / Beyond the prototypes</span><h3>A foundation in engineering and design.</h3></div>
+          <div class="about-experience">
+            <article class="about-panel">
+              <div class="about-entry-top"><span class="about-kicker">Engineering internship</span><time datetime="2026-01">JAN 2026</time></div>
+              <h3>AiFin Sphere</h3><p class="about-position">Software Engineer Intern</p>
+              <p>Built a sentiment dashboard covering 55 stocks across 11 sectors. Added authentication and SQL indexing, then split the prototype into three services plus a gateway with Docker Compose for local demos.</p>
+              <div class="about-tags"><span>Python / Flask</span><span>React / SQLite</span><span>Docker</span></div>
+            </article>
+            <article class="about-panel">
+              <div class="about-entry-top"><span class="about-kicker">Game design training</span><span>MAY–JUN 2026</span></div>
+              <h3>Tencent Games Opening Lesson</h3><p class="about-position">Game Planning Track · Certificate completed</p>
+              <p>Studied production workflow, systems, combat, and numerical design. For my independent capstone, I broke down Zenless Zone Zero’s character stats, combat rules, and progression to examine how different builds create team roles.</p>
+              <div class="about-tags"><span>Systems analysis</span><span>Combat / Economy</span><span>Player perspective</span></div>
+            </article>
+          </div>
+
+          <div class="about-toolkit">
+            <span class="about-kicker">Working toolkit</span>
+            <dl><div><dt>Build</dt><dd>Unity 6 · C# · Phaser 3 · TypeScript</dd></div><div><dt>Design</dt><dd>Gameplay systems · State machines · Data-driven tuning</dd></div><div><dt>Collaborate</dt><dd>Git · Figma · Rapid prototyping</dd></div></dl>
+          </div>
+          <div class="about-contact"><p>I make games to leave something worth remembering.</p><a href="mailto:zhengyimo882@gmail.com">zhengyimo882@gmail.com <span aria-hidden="true">↗</span></a></div>
+          <div class="about-projects"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div><span class="seal small" aria-hidden="true">YZ</span><strong><span class="person-name" data-person-name><span class="person-primary">Yimo Zheng</span><small class="person-roman" lang="en" translate="no" hidden>Yimo Zheng</small></span></strong></div>
+      <p>Systemic FPS prototype / Unity 6 / Solo developer</p>
+      <a href="https://github.com/zhengyimo882-glitch" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="#about">Back to profile</a>
+    </footer>
+
+    <script src="./vendor/gsap-3.13.0/gsap.min.js?v=recruiting-20261206-2" defer></script>
+    <script src="./vendor/gsap-3.13.0/ScrollTrigger.min.js?v=recruiting-20261206-2" defer></script>
+    <script src="./person-name.js?v=recruiting-20261206-2" defer></script>
+    <script src="./script-i18n.js?v=links-1" defer></script>
+    <script src="./script-superink-v11.js?v=recruiting-20261206-2" defer></script>
+    <script src="./script-concept-story.js?v=recruiting-20261206-2" defer></script>
+    <script src="./script-recognition-lab.js?v=recruiting-20261206-2" defer></script>
+      <script src="./relic-config.js?v=recruiting-20261206-2" defer></script>
+    <script src="./script-relic-gallery.js?v=recruiting-20261206-2" defer></script><script src="./script-relic.js?v=recruiting-20261206-2" defer></script>
+    <script src="./script-project-selector.js?v=links-1" defer></script>
+    <script src="./script-relic-text.js?v=layout-20261208" defer></script>
+    <script src="./ink-studio.js?v=recruiting-20261206-2" defer></script>
+    <script src="./superink-arrivals.js?v=recruiting-20261206-2" defer></script>
+    <script src="./design-evidence.js?v=recruiting-20261206-2" defer></script>
+    <script src="./relic-space.js?v=recruiting-20261206-2" defer></script>
+    <script src="./relic-descent.js?v=recruiting-20261206-2" defer></script>
+    <script src="./relic-glass.js?v=recruiting-20261206-2" defer></script>
+<script src="./relic-pointer.js?v=recruiting-20261206-2" defer></script>
+<script src="./experience-layout.js?v=links-1" defer></script>
+<script src="./project-case-study.js?v=links-1" defer></script>
+<script src="./portfolio-shell.js?v=p0-20261213" defer></script>
+<script src="./project-runtime.js?v=recruiting-20261206-2" defer></script>
+<script src="./reading-polish.js?v=1" defer></script>
+</body>
+</html>

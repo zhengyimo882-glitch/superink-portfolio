@@ -1,7 +1,7 @@
 // A short interactive route; implementation and design discussion live in the case study.
 window.layoutProjectExperience = ({root,lead,study,video,experience,end,nav,relic,t,experienceId}) => {
   lead.hidden=true;study.hidden=true;experience.hidden=true;video.hidden=true;
-  const readURL='./projects.html?project='+(relic?'relic':'superink')+'&view=read';
+  const readURL=(relic?'./one-more-relic.html':'./superink.html')+'?view=read';
   const first=document.getElementById(experienceId);
   first.tabIndex=-1;document.querySelector('.case-skip').href='#'+experienceId;
   const set=(selector,en,zh)=>{const el=root.querySelector(selector);if(el)el.textContent=t(en,zh);};

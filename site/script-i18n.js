@@ -1,6 +1,7 @@
 (() => {
   const STORAGE_KEY = 'portfolio-language';
-  const language = localStorage.getItem(STORAGE_KEY) === 'zh-CN' ? 'zh-CN' : 'en';
+  let language = "en";
+  try { if(localStorage.getItem(STORAGE_KEY)==="zh-CN")language="zh-CN"; } catch { }
   const zh = {
     'Gameplay + Technical Design': '玩法与技术设计',
     'About': '关于我', 'Gameplay': '游戏玩法', 'Intent': '设计意图', 'Experience': '核心体验', 'Outcomes': '系统成果',

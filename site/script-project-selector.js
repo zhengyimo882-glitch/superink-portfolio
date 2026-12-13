@@ -51,7 +51,7 @@
     sessionStorage.setItem('portfolio-project-restart', '1');
     history.scrollRestoration = 'manual';
     // Drop section anchors so reloading cannot jump back to About or an old project.
-    const destination=new URL('./projects.html',location.href);destination.searchParams.set('project',game);
+    const destination=new URL(game==='relic'?'./one-more-relic.html':'./superink.html',location.href);
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     location.assign(destination.href);
   }
@@ -84,7 +84,7 @@
     window.dispatchEvent(new Event('scroll'));
   }
   relic.querySelector(".project-return").addEventListener("click", () => location.assign("./#projects"));
-  const requestedProject=new URLSearchParams(location.search).get('project');
+  const requestedProject=document.documentElement.dataset.project || new URLSearchParams(location.search).get('project');
   if(requestedProject==='superink'){selectGame('superink');}
   else if (!restartAtTop && location.hash.startsWith('#relic-')) {
     selectGame('relic');

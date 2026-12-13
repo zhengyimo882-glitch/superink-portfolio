@@ -242,3 +242,8 @@ body .system-map .case-pipeline{grid-template-columns:repeat(4,minmax(0,1fr));ma
  .flow-row button:not(:last-child)::after{content:'↓';inset:auto auto -23px 50%;transform:translateX(-50%);line-height:22px}
  .flow-row button:nth-child(5)::after{content:'⇅'}
 }
+
+.case-benchmark{margin:24px 0 0;border-top:1px solid var(--case-line);border-bottom:1px solid var(--case-line);color:var(--case-accent)}
+.case-benchmark summary{cursor:pointer;padding:18px 0;font-size:16px}
+.case-benchmark p{max-width:82ch;margin:0 0 12px}
+.case-benchmark a{display:inline-block;padding:8px 0 20px;font-size:15px;text-decoration:underline;text-underline-offset:4px}

@@ -12,15 +12,16 @@
   const root = relic ? document.querySelector('#relic-project') : main;
   const video = document.querySelector(relic ? '#relic-gameplay' : '#proof');
   const experienceId = relic ? 'relic-intro' : 'ink-studio';
-  const experienceURL = `./projects.html?project=${game}&view=experience#${experienceId}`;
-  const readURL = `./projects.html?project=${game}#case-overview`;
+  const pageURL = relic ? './one-more-relic.html' : './superink.html';
+  const experienceURL = pageURL+'?view=experience#'+experienceId;
+  const readURL = pageURL+'#case-overview';
   window.addEventListener('hashchange', () => {
     if (!immersive && isExperienceAnchor()) {
       const target=new URL(location.href);target.searchParams.set('view','experience');location.replace(target.href);
     }
   });
   const data = relic ? {
-    name: 'One More Relic', tag: t('EXPLORATION / EXTRACTION / FOLK HORROR', '探索 / 撤离 / 民俗微恐'),
+    name: t('One More Relic','见好不收'), tag: t('EXPLORATION / EXTRACTION / FOLK HORROR', '探索 / 撤离 / 民俗微恐'),
     pitch: t('Make leaving a decision the player owns.', '见好就收，还是再拿一件？'),
     intro: t('A browser-playable tomb exploration prototype. Carry limited relics out, restore and appraise them, then decide what is worth another trip.', '一款可以直接在浏览器中试玩的古墓探索原型。下墓寻找古物，带回店里清理、鉴定；背包只有两个位置，每次深入都要想好带什么、何时走。'),
     role: t('Solo Developer & Technical Designer', '独立开发者 / 技术策划'), period: t('Jul–Sep 2026', '2026 年 7–9 月'), stack: 'Phaser 3 · TypeScript · Vite · WebGL',
@@ -105,7 +106,7 @@
     play.className='case-primary';
     play.textContent=t('Play in browser ↗','直接试玩 ↗');
     experience.querySelector('a').replaceWith(play);
-    experience.querySelector('h2').textContent=t('Play One More Relic.','试玩 One More Relic');
+    experience.querySelector('h2').textContent=t('Play One More Relic.','试玩《见好不收》');
     experience.querySelector('p:not(.case-eyebrow)').textContent=t('The game opens in a new tab. Select Start, then choose your language.','游戏将在新标签页打开。点击「开始」后即可选择语言。');
   }
   study.after(experience);
@@ -118,8 +119,8 @@
   if(!immersive){
     const next=document.createElement('a');
     next.className='case-primary case-next';
-    next.href='./projects.html?project='+(relic?'superink':'relic');
-    next.textContent=t('Next project','下一个项目')+' → '+(relic?'SuperInk':'One More Relic');
+    next.href=relic?'./superink.html':'./one-more-relic.html';
+    next.textContent=t('Next project','下一个项目')+' → '+(relic?'SuperInk':t('One More Relic','见好不收'));
     end.querySelector('.case-actions').prepend(next);
   }
   root.append(end);
@@ -171,6 +172,22 @@
     const labNav=document.createElement('a');labNav.href='#case-lab';labNav.textContent=t('Live Lab','识别实验室');nav.insertBefore(labNav,nav.querySelector('a[href="#case-decisions"]'));
   }
   if(!immersive){
+    const measurement=document.createElement('details');
+    measurement.className='case-benchmark';
+    const summary=document.createElement('summary');
+    summary.textContent=t('Performance test · Method and results','性能测试 · 方法与结果');
+    const result=document.createElement('p');
+    result.textContent=relic
+      ?t('A batch of 100,000 encounter simulations took 8.1 ms. Each reset the state machine and ran six transitions without rendering, audio or event listeners.','10 万次遭遇模拟耗时 8.1 毫秒。每次重置状态机并执行六次状态转换，不含渲染、音频和事件监听器。')
+      :t('Scoring the same 78-point reference stroke 1,000 times took 33.1 ms in the web lab’s scoring function. This excludes drawing, animation and the Unity runtime.','网页实验室的评分函数对同一条 78 点参考笔画评分 1,000 次，耗时 33.1 毫秒。不含绘制、动画和 Unity 运行时间。');
+    const method=document.createElement('p');
+    method.textContent=t('Median of 31 warmed-up batches · Node.js 24.24 · Linux x64. This measures code execution only. Player completion times and success rates remain unmeasured.','Node.js 24.24 · Linux x64，预热后取 31 批耗时的中位数。仅测量代码执行时间，尚未统计真人完成时间和成功率。');
+    const source=document.createElement('a');
+    source.href='https://github.com/zhengyimo882-glitch/superink-portfolio/blob/main/benchmark.cjs';
+    source.textContent=t('View test script ↗','查看测试脚本 ↗');
+    source.target='_blank';source.rel='noopener';
+    measurement.append(summary,result,method,source);
+    study.querySelector('#case-validation').append(measurement);
     const system=study.querySelector('#case-system');
     const diagram=document.createElement('figure');
     diagram.className='system-map';
@@ -241,7 +258,10 @@
   if(immersive)window.layoutProjectExperience?.({root,lead,study,video,experience,end,nav,relic,t,experienceId});
   document.querySelector('.identity > span > small').textContent=data.name+' · '+(immersive?t('INTERACTIVE','互动展示'):t('CASE STUDY','项目复盘'));
   if(location.hash==='#about')location.replace('./#about');
-  document.title=`${data.name} — ${t("Yimo Zheng","郑以墨 · Yimo Zheng")} · ${t('Project case study','项目复盘')}`;
+  const profileLink=document.querySelector('footer a[href="./#about"]');
+  if(profileLink)profileLink.textContent=t('About Yimo','关于郑以墨');
+  nav.setAttribute('aria-label',t('Project navigation','项目导航'));
+  document.title=`${data.name} — ${t("Yimo Zheng","郑以墨 · Yimo Zheng")} · ${immersive?t('Interactive experience','互动展示'):t('Project case study','项目复盘')}`;
   document.querySelector('meta[name="description"]').content=data.intro;
   window.dispatchEvent(new Event('case-view-ready'));
   window.dispatchEvent(new Event('resize'));
