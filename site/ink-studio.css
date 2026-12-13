@@ -122,3 +122,20 @@ body:not(.viewing-relic) :is(.intent-heading,.experience-heading,.proof-copy,.lo
   .studio-heading::before { transform:none; }
   .studio-title-light { background-position:45% 50%; }
 }
+
+#ink-studio .studio-prompt{
+  position:absolute;z-index:4;display:flex;align-items:flex-end;gap:7px;
+  pointer-events:none;user-select:none;white-space:nowrap;color:#bbe8dc;
+  font:500 clamp(14px,1.1vw,17px)/1.35 system-ui,sans-serif;
+  letter-spacing:.025em;text-shadow:0 1px 6px #06101c;
+}
+#ink-studio .studio-prompt[hidden]{display:none}
+.studio-prompt svg{color:#f0d7a5;animation:studio-nudge 1.65s ease-in-out infinite}
+@keyframes studio-nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-5px)}}
+@media(prefers-reduced-motion:reduce){.studio-prompt svg{animation:none}}
+@media(max-width:640px),(max-height:550px){
+  #ink-studio .studio-prompt{left:52%!important;transform:translateX(-35%);font-size:14px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #ink-studio .studio-prompt{left:70%!important;transform:translateX(-50%)}
+}

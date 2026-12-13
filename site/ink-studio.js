@@ -11,6 +11,14 @@
   document.body.prepend(space);
   const bg = space.getContext('2d');
   const hint = stage.querySelector('[data-studio-hint]');
+  const prompt = document.createElement('div');
+  prompt.className = 'studio-prompt';
+  prompt.id = 'studio-prompt';
+  prompt.hidden = true;
+  prompt.innerHTML = '<svg aria-hidden="true" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M31 24 Q9 24 6 4 M2 12 L6 4 L14 9"/></svg>';
+  prompt.append(document.createElement('span'));
+  pin.append(prompt);
+  canvas.setAttribute('aria-describedby',prompt.id);
   const next = stage.querySelector('[data-studio-next]');
   const reset = stage.querySelector('[data-studio-reset]');
   const heading = stage.querySelector('.studio-heading');
@@ -20,8 +28,9 @@
     .map(id => document.getElementById(id)).filter(Boolean);
   projectSections.forEach(section => section.classList.add('si-space-section'));
   const label = (en, cn) => window.siteI18n?.language === 'zh-CN' ? cn : en;
+  prompt.lastElementChild.textContent=label('Try drawing any shape','尝试去画一个任意图型');
   const hints = [
-    ['Drag to sketch a stroke. Scroll to give it form.', '按住鼠标画一笔，再向下滚动，让笔画变成武器。'],
+    ['Drag to sketch a stroke. Scroll to give it form.', '在画布上画一笔，再向下滚动查看变化。'],
     ['Scroll to assemble. Scroll back to retrace your stroke.', '继续向下滚动，完成武器；向上滚动可以回看笔画。'],
     ['Drag to orbit the AK. Arrow keys also work.', '拖动旋转 AK，或使用方向键改变视角。']
   ];
@@ -152,6 +161,21 @@
       if(progress>=.98)return;
       ctx.globalAlpha=1-clamp((progress-.78)/.20);
     }
+    // One continuous path keeps dash spacing independent of model edge count.
+    if(mode===0 && !stroke.length){
+      ctx.save();
+      ctx.beginPath();
+      guide.slice(0,-1).forEach(([x,y],i)=>{
+        const px=drawingOrigin[0]+x*unit(),py=drawingOrigin[1]+y*unit();
+        if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+      });
+      ctx.closePath();
+      ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.lineCap='round';
+      ctx.setLineDash([9,8]);ctx.strokeStyle='#aedbd6d9';
+      ctx.shadowColor='#89dfc955';ctx.shadowBlur=5;ctx.stroke();
+      ctx.restore();
+      return;
+    }
     const project=([x,y,z])=>{
       y-=5;
       const xx=x*Math.cos(yaw)+z*Math.sin(yaw), zz=z*Math.cos(yaw)-x*Math.sin(yaw);
@@ -184,7 +208,6 @@
       return {a:point(source[i],pa,t),b:point(source[i+1],pb,t),depth:(pa[2]+pb[2])/2};
     });
     ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.setLineDash(!stroke.length && progress===0?[3,8]:[]);
     // One combined glow pass is cheaper and softer than a shadow on every edge.
     ctx.beginPath();segments.forEach(s=>{ctx.moveTo(...s.a);ctx.lineTo(...s.b);});
     ctx.lineWidth=2.6;ctx.strokeStyle=progress===0?'#8daeb52d':'#93d2c532';
@@ -193,9 +216,8 @@
     for(let band=0;band<3;band++) {
       ctx.beginPath();
       segments.forEach(s=>{if((s.depth < -12?0:s.depth>12?2:1)===band){ctx.moveTo(...s.a);ctx.lineTo(...s.b);}});
-      ctx.strokeStyle=!stroke.length && progress===0?'#9bbac0aa':['#d4e8dd','#8ebeb9','#507a8599'][band];ctx.stroke();
+      ctx.strokeStyle=['#d4e8dd','#8ebeb9','#507a8599'][band];ctx.stroke();
     }
-    ctx.setLineDash([]);
     // Small warm nodes provide a second material accent; assembly dust follows
     // the exact same sampled stroke-to-model path as the wireframe.
     for(let i=0;i<segments.length;i+=Math.max(9,Math.ceil(segments.length/100))) {
@@ -219,7 +241,13 @@
     heading.style.setProperty('--type-light', `${(still?45:135-Math.sin(clock*.28)*120-cameraX*35).toFixed(1)}%`);
     heading.style.setProperty('--type-depth', `${(still?10:12+progress*12).toFixed(1)}px`);
   }
-  function draw(){if(width && height && !stage.hidden){drawSpace();if(inView){drawModel();drawTypography();}}}
+  function draw(){
+    const show=mode===0 && !stroke.length && !stage.hidden;
+    if(prompt.hidden !== !show)prompt.hidden=!show;
+    if(!width || !height || stage.hidden)return;
+    drawSpace();
+    if(inView){drawModel();drawTypography();}
+  }
   function tick(now) {
     frame=0;
     if(stage.hidden || document.hidden) {lastFrame=0;return;}
@@ -256,6 +284,9 @@
   function resize() {
     const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;
     if(!width || !height)return;
+    const [cx,cy]=center();
+    prompt.style.left=Math.min(cx+unit()*.12,width-prompt.offsetWidth-18)+'px';
+    prompt.style.top=cy+unit()*.15+10+'px';
     const ratio=Math.min(devicePixelRatio||1,width<650?1.5:2);
     for(const [c,context] of [[canvas,ctx],[space,bg]]) {
       c.width=Math.round(width*ratio);c.height=Math.round(height*ratio);

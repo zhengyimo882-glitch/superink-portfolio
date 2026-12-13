@@ -8,6 +8,11 @@ window.layoutProjectExperience = ({root,lead,study,video,experience,end,nav,reli
   const hide=id=>{const el=document.getElementById(id);if(el)el.hidden=true;};
   let route,removed;
   if(!relic){
+    // The legacy brush script initializes against this section before layout.
+    hide('hero');
+    document.getElementById('hero')?.remove();
+    root.querySelectorAll('a[href="#hero"]').forEach(link=>link.href='#ink-studio');
+    if(location.hash==='#hero')history.replaceState(null,'','#ink-studio');
     removed=['intent','experience','proof','loop'];removed.forEach(hide);hide('ink-evidence');
     const pipeline=root.querySelector('.lab-pipeline');if(pipeline)pipeline.hidden=true;
     set('#recognition-title','Draw a pattern. Try recognition.','画个图案，试试识别。');
@@ -17,7 +22,7 @@ window.layoutProjectExperience = ({root,lead,study,video,experience,end,nav,reli
     set('#combat-story-title','Bring it into the fight.','画出来，拿去战斗。');
     const scenes=[['Take form.','生成武器','Your drawing becomes a temporary weapon.','亲手画出的图案，变成限时武器。'],['Move in.','向前推进','Find a route. Choose your moment.','观察战场，找准推进的时机。'],['Engage.','投入交战','Aim, move and manage your ammo.','瞄准、走位，也别忘了剩余弹药。'],['Leave a mark.','留下印记','Drawing reaches beyond the weapon.','笔画不仅能生成武器，也能参与争夺目标。']];
     root.querySelectorAll('.story-card').forEach((card,i)=>{const c=scenes[i];card.querySelector('h3').textContent=t(c[0],c[1]);card.querySelector('p').textContent=t(c[2],c[3]);});
-    route=[['ink-studio','Draw','画出武器'],['hero','Ink','留下墨迹'],['recognition','Try it','试试识别'],['combat-story','Combat','投入战斗']];
+    route=[['ink-studio','Draw','画出武器'],['recognition','Try it','试试识别'],['combat-story','Combat','投入战斗']];
   }else{
     removed=['relic-gameplay','relic-artwork'];removed.forEach(hide);hide('relic-evidence');
     root.querySelectorAll('.rr-ending').forEach(el=>el.hidden=true);
