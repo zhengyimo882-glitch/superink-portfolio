@@ -78,10 +78,11 @@
   const study = document.createElement('section'); study.className = 'case-section case-study';
   study.innerHTML = `<section id="case-system" class="case-chapter"><p class="case-eyebrow">02 / ${t('SYSTEMS & OWNERSHIP','系统与职责')}</p><h2>${data.systemTitle}</h2><p class="case-intro">${data.systemIntro}</p><ol class="case-pipeline">${data.steps.map(([a,b],i)=>`<li><span>0${i+1}</span><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol><div class="case-ownership"><h3>${t('What I built','我负责的内容')}</h3><p>${data.own}</p><p>${data.boundary}</p></div></section><section id="case-decisions" class="case-chapter"><p class="case-eyebrow">03 / ${t('DESIGN TRADEOFFS','设计取舍')}</p><h2>${t('The choices behind the prototype.','开发中做过哪些取舍？')}</h2><div class="case-decisions">${data.decisions.map(([a,b,c,d])=>`<article><h3>${a}</h3><dl><dt>${t('Problem','问题')}</dt><dd>${b}</dd><dt>${t('Decision','决策')}</dt><dd>${c}</dd><dt>${t('Cost / open question','取舍与待验证问题')}</dt><dd>${d}</dd></dl></article>`).join('')}</div></section><section id="case-validation" class="case-chapter"><p class="case-eyebrow">04 / ${t('VALIDATION & ITERATION','验证与迭代')}</p><h2>${t('What the prototype demonstrates.','做到了哪一步，还要验证什么？')}</h2><div class="case-validation"><article><h3>${t('Implemented & checked','已实现与验证')}</h3><p>${data.evidence}</p></article><article><h3>${t('Iteration','迭代')}</h3><p>${data.iteration}</p></article><article><h3>${t('Next validation','下一步验证')}</h3><p>${data.next}</p></article></div></section>`;
   root.prepend(lead); lead.after(video); video.after(study);
+  let demo;
   if (relic) {
     const url = window.RELIC_CONFIG?.links.demoUrl;
     if (url && /^https:\/\//.test(url)) {
-      const demo = document.createElement('a'); demo.href=url; demo.target='_blank'; demo.rel='noopener';
+      demo = document.createElement('a'); demo.href=url; demo.target='_blank'; demo.rel='noopener';
       demo.textContent=t('Play the prototype ↗','试玩原型 ↗');lead.querySelector('.case-actions').append(demo);
     }
   }
@@ -94,6 +95,14 @@
   video.querySelectorAll('.rr-reveal,.scroll-reveal').forEach(el=>el.classList.remove('rr-reveal','scroll-reveal'));
   const experience = document.createElement('section'); experience.id = 'case-experience'; experience.className = 'case-section case-experience';
   experience.innerHTML = `<div><p class="case-eyebrow">05 / ${t('INTERACTIVE EXPERIENCE','互动体验')}</p><h2>${t('Explore the idea through interaction.','亲手试一试。')}</h2><p>${t('A web interpretation of the game’s ideas. The gameplay video above shows the actual prototype.','下面是围绕核心玩法制作的网页互动，实际游戏画面可查看上方视频。')}</p></div><a class="case-primary" href="${immersive?readURL:experienceURL}">${immersive?t('Return to quick read','返回快速阅读'):t('Enter the experience','进入互动体验')} ↗</a>`;
+  if(demo && !immersive){
+    const play=demo.cloneNode(false);
+    play.className='case-primary';
+    play.textContent=t('Play in browser ↗','直接试玩 ↗');
+    experience.querySelector('a').replaceWith(play);
+    experience.querySelector('h2').textContent=t('Play One More Relic.','试玩 One More Relic');
+    experience.querySelector('p:not(.case-eyebrow)').textContent=t('The game opens in a new tab. Select Start, then choose your language.','游戏将在新标签页打开。点击「开始」后即可选择语言。');
+  }
   study.after(experience);
   const interactiveIds = relic ? ['relic-intro','relic-objects','relic-fear','relic-shop','relic-artwork'] : ['ink-studio','hero','intent','experience','recognition','combat-story','loop'];
   interactiveIds.forEach(id=>{const el=document.getElementById(id);if(el){el.hidden=!immersive;root.append(el);}});
