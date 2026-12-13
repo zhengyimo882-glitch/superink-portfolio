@@ -10,9 +10,13 @@
   const sections=sectionLinks.map(a=>document.getElementById(a.hash.slice(1)));
   let queued=0;
   function markPosition(){
-    queued=0;let current=0;
-    const line=header.getBoundingClientRect().bottom+56;
-    sections.forEach((section,i)=>{if(section&&!section.closest('[hidden]')&&section.getBoundingClientRect().top<=line)current=i;});
+    queued=0;let current=0,nearest=-Infinity;
+    const line=Math.max(120,header.getBoundingClientRect().bottom+56);
+    sections.forEach((section,i)=>{
+      if(!section?.getClientRects().length)return;
+      const top=section.getBoundingClientRect().top;
+      if(top<=line&&top>nearest){nearest=top;current=i;}
+    });
     sectionLinks.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
   }
   function schedule(){if(!queued)queued=requestAnimationFrame(markPosition);}
@@ -29,6 +33,8 @@
   document.addEventListener('click',e=>{if(!header.contains(e.target))close();});
   header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))close();});
   matchMedia('(max-width:1050px)').addEventListener('change',close);
+  addEventListener("hashchange",markPosition);
+  addEventListener("scrollend",markPosition);
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
   function settleAnchor(){
     const el=document.getElementById(location.hash.slice(1));

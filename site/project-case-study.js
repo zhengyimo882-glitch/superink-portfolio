@@ -100,18 +100,23 @@
   const profile=document.querySelector('#about');
   profile.hidden=true;
   const end=document.createElement('section');end.className='case-section case-end';
-  end.innerHTML=`<p class="case-eyebrow">${t('CONTINUE EXPLORING','继续了解')}</p><h2>${t('More work. Same designer.','再看看其他作品。')}</h2><div class="case-actions"><a href="./#about">${t('About Yimo','关于郑以墨')} ↗</a><a href="./assets/Yimo-Zheng-Resume.pdf?v=20261124-2" target="_blank" rel="noopener">${t('Resume','简历')} ↗</a><a href="mailto:zhengyimo882@gmail.com">${t('Contact','联系')} ↗</a></div>`;
-  end.append(document.querySelector('.project-selector'));root.append(end);
+  end.innerHTML=`<p class="case-eyebrow">${t('CONTINUE EXPLORING','继续了解')}</p><h2>${t('More work. Same designer.','再看看其他作品。')}</h2><div class="case-actions"><a href="./#about">${t('About Yimo','关于郑以墨')} ↗</a><a href="./assets/Yimo-Zheng-Resume.pdf?v=20261213-1" target="_blank" rel="noopener">${t('Resume','简历')} ↗</a><a href="mailto:zhengyimo882@gmail.com">${t('Contact','联系')} ↗</a></div>`;
+  if(!immersive){
+    const next=document.createElement('a');
+    next.className='case-primary case-next';
+    next.href='./projects.html?project='+(relic?'superink':'relic');
+    next.textContent=t('Next project','下一个项目')+' → '+(relic?'SuperInk':'One More Relic');
+    end.querySelector('.case-actions').prepend(next);
+  }
+  root.append(end);
   const nav=document.querySelector('.site-header nav');
-  nav.innerHTML=`<a href="./#home">${t('Home','首页')}</a>${[['case-overview','Overview','概况'],[video.id,'Gameplay','实机'],['case-system','Systems','系统'],['case-decisions','Decisions','取舍'],['case-validation','Validation','验证'],['case-experience','Experience','体验']].map(([id,en,zh])=>`<a href="#${id}">${t(en,zh)}</a>`).join('')}<a href="./assets/Yimo-Zheng-Resume.pdf?v=20261124-2" target="_blank" rel="noopener">${t('Resume','简历')} ↗</a>`;
+  nav.innerHTML=`${[['case-overview','Overview','概况'],[video.id,'Gameplay','实机'],['case-system','Systems','系统'],['case-decisions','Decisions','取舍'],['case-validation','Validation','验证'],['case-experience','Experience','体验']].map(([id,en,zh])=>`<a href="#${id}">${t(en,zh)}</a>`).join('')}`;
   document.querySelector('footer a[href="#about"]')?.setAttribute('href','./#about');
   const modeLink=document.createElement('a');modeLink.className='case-mode-link';
   modeLink.href=immersive?readURL:experienceURL;
   modeLink.textContent=immersive?t('Quick read ↗','快速阅读 ↗'):t('Interactive ↗','互动展示 ↗');
   modeLink.setAttribute('aria-label',immersive?t('Return to the project case study','返回项目复盘'):t('Open the interactive project experience','打开项目互动展示'));
   nav.append(modeLink);
-  nav.querySelector('a[href="./#home"]')?.remove();
-  nav.querySelector('a[href*="Resume.pdf"]')?.remove();
   // Keep Home available even when the mobile navigation is collapsed.
   const home=document.createElement('a');home.className='project-home';home.href='./#home';home.textContent=t('← Home','← 首页');
   document.querySelector('.site-header .identity').after(home);
@@ -122,13 +127,24 @@
     const preview=document.createElement('aside');preview.className='case-draw-preview';
     preview.innerHTML=`<p>${t('DRAW YOUR FIRST STROKE','从第一笔开始')}</p><canvas aria-label="${t('Optional sketch canvas','可选的绘画画布')}"></canvas><div><button type="button">${t('Clear','清空')}</button><a href="${experienceURL}">${t('Explore drawing to weapon','体验笔画生成武器')}</a></div>`;
     lead.append(preview);
-    const canvas=preview.querySelector('canvas'),ctx=canvas.getContext('2d');let drawing=false;
-    const resize=()=>{const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.scale(d,d);ctx.strokeStyle='#a8dfce';ctx.lineWidth=3;ctx.lineCap='round';};
+    const canvas=preview.querySelector('canvas'),ctx=canvas.getContext('2d');let pointer=null;
+    const resize=()=>{pointer=null;const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.scale(d,d);ctx.strokeStyle='#a8dfce';ctx.lineWidth=3;ctx.lineCap='round';};
     new ResizeObserver(resize).observe(canvas);
     const point=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
-    canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drawing=true;canvas.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...point(e));});
-    canvas.addEventListener('pointermove',e=>{if(drawing){ctx.lineTo(...point(e));ctx.stroke();}});
-    ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>drawing=false));
+    canvas.addEventListener('pointerdown',e=>{
+      if(pointer!==null||e.button!==0)return;
+      pointer=e.pointerId;
+      canvas.setPointerCapture(pointer);
+      const [x,y]=point(e);
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.01,y);ctx.stroke();
+    });
+    canvas.addEventListener('pointermove',e=>{
+      if(pointer!==e.pointerId)return;
+      ctx.lineTo(...point(e));ctx.stroke();
+    });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{
+      if(pointer===e.pointerId)pointer=null;
+    }));
     preview.querySelector('button').addEventListener('click',resize);
     const lab=document.getElementById('recognition');lab.hidden=false;
     const evidence=lab.querySelector('#ink-evidence');if(evidence)study.querySelector('#case-decisions').append(evidence);lab.classList.add('case-live-lab');lab.id='case-lab';
@@ -138,7 +154,7 @@
     const callout=document.createElement('a');callout.className='case-lab-link';callout.href='#case-lab';
     callout.innerHTML=`<strong>${t('Live 5-Step Recognition Lab','实时五步识别实验室')}</strong><span>${t('Draw, then inspect capture → normalize → resample → compare → tier.','亲手绘制，查看采集、归一化、重采样、匹配和分级。')}</span>`;
     copy.append(callout);
-    const labNav=document.createElement('a');labNav.href='#case-lab';labNav.textContent=t('Live Lab','识别实验室');nav.insertBefore(labNav,nav.querySelector('.case-mode-link'));
+    const labNav=document.createElement('a');labNav.href='#case-lab';labNav.textContent=t('Live Lab','识别实验室');nav.insertBefore(labNav,nav.querySelector('a[href="#case-decisions"]'));
   }
   if(immersive)window.layoutProjectExperience?.({root,lead,study,video,experience,end,nav,relic,t,experienceId});
   document.querySelector('.identity > span > small').textContent=data.name+' · '+(immersive?t('INTERACTIVE','互动展示'):t('CASE STUDY','项目复盘'));

@@ -9,19 +9,6 @@
   const main = document.querySelector('main');
   const profile = document.querySelector('#about');
   const superinkSections = [...main.children].filter(node => node !== profile);
-  const selector = document.createElement('div');
-  selector.className = 'project-selector';
-  selector.innerHTML = `
-    <p class="project-selector-label">SELECT YOUR NEXT PROJECT</p>
-    <div class="project-options" role="group" aria-label="Choose a project">
-      <button type="button" data-game="superink" aria-pressed="true"><span>01 / SYSTEMIC FPS</span><strong>SuperInk</strong><small>Draw the weapon. Shape the fight.</small></button>
-      <button type="button" data-game="relic" aria-pressed="false"><span>02 / ONE MORE RELIC</span><strong>One More Relic</strong><small>Explore. Recover. Decide.</small></button>
-    </div>
-    <div class="project-selection-footer"><p role="status" aria-live="polite" id="project-selection-status">Up next: SuperInk · Scroll to explore</p><button type="button" class="project-continue">Explore project ↓</button></div>`;
-  const projectSlot = profile.querySelector('.about-projects');
-  if (projectSlot) projectSlot.append(selector);
-  else profile.querySelector('.legacy-meta').before(selector);
-  window.siteI18n?.translate(selector);
 
   const relic = document.createElement('div');
   relic.id = 'relic-project';
@@ -43,7 +30,7 @@
   });
   const navLabel=(en,zh)=>window.siteI18n?.language==='zh-CN'?zh:en;
   const updateNav=game=>{
-    nav.innerHTML=`<a href="./#projects">${navLabel('Work','作品')}</a><button type="button" data-project="superink" aria-pressed="${game==='superink'}">SuperInk</button><button type="button" data-project="relic" aria-pressed="${game==='relic'}">One More Relic</button><a href="${game==='relic'?'#relic-gameplay':'#proof'}">${navLabel('Gameplay','实机演示')}</a><a href="${game==='relic'?'#relic-evidence':'#ink-evidence'}">${navLabel('Design','设计')}</a><a href="#about">${navLabel('About','关于我')}</a><a href="./assets/Yimo-Zheng-Resume.pdf?v=20261124-2" target="_blank" rel="noopener">${navLabel('Resume ↗','简历 ↗')}</a><a href="mailto:zhengyimo882@gmail.com">${navLabel('Contact','联系')}</a>`;
+    nav.innerHTML=`<a href="./#projects">${navLabel('Work','作品')}</a><button type="button" data-project="superink" aria-pressed="${game==='superink'}">SuperInk</button><button type="button" data-project="relic" aria-pressed="${game==='relic'}">One More Relic</button><a href="${game==='relic'?'#relic-gameplay':'#proof'}">${navLabel('Gameplay','实机演示')}</a><a href="${game==='relic'?'#relic-evidence':'#ink-evidence'}">${navLabel('Design','设计')}</a><a href="#about">${navLabel('About','关于我')}</a><a href="./assets/Yimo-Zheng-Resume.pdf?v=20261213-1" target="_blank" rel="noopener">${navLabel('Resume ↗','简历 ↗')}</a><a href="mailto:zhengyimo882@gmail.com">${navLabel('Contact','联系')}</a>`;
   };
   updateNav('superink');
   nav.addEventListener('click',event=>{
@@ -78,8 +65,6 @@
     relic.hidden = !isRelic;
     document.body.classList.toggle('viewing-relic', isRelic);
     relic.dispatchEvent(new CustomEvent('project-visibility', { detail: { visible: isRelic } }));
-    selector.querySelectorAll('[data-game]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.game === game)));
-    document.querySelector('#project-selection-status').textContent = tr(`Up next: ${isRelic ? 'One More Relic' : 'SuperInk'} · Scroll to explore`);
     document.querySelector('[data-project-code]').textContent = tr(isRelic ? 'ONE MORE RELIC / 02' : 'SUPERINK / 01');
     updateNav(game);
     footerCopy.textContent = isRelic ? tr('One More Relic / 2D game prototype') : originalFooter;
@@ -98,10 +83,7 @@
     window.dispatchEvent(new Event('resize'));
     window.dispatchEvent(new Event('scroll'));
   }
-  selector.querySelectorAll('[data-game]').forEach(button => button.addEventListener('click', () => openProject(button.dataset.game)));
-  const scrollTo = node => node.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-  selector.querySelector('.project-continue').addEventListener('click', () => openProject(selected));
-  relic.querySelector('.project-return').addEventListener('click', () => { scrollTo(selector); selector.querySelector(`[data-game="${selected}"]`).focus({ preventScroll: true }); });
+  relic.querySelector(".project-return").addEventListener("click", () => location.assign("./#projects"));
   const requestedProject=new URLSearchParams(location.search).get('project');
   if(requestedProject==='superink'){selectGame('superink');}
   else if (!restartAtTop && location.hash.startsWith('#relic-')) {
