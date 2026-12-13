@@ -3905,7 +3905,20 @@ body.case-immersive .rr-section{padding-top:64px;padding-bottom:64px;}
 body.case-page.case-immersive [hidden]{display:none!important;}
 
 /* Compact recruitment reading view: one title, optional sketch, gameplay next. */
-.project-home{font:500 14px/1.5 var(--sans,Arial,sans-serif);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;color:var(--case-accent)}
+body.case-page .site-header .project-home{
+  grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 17px;border-radius:999px;white-space:nowrap;
+  font:700 15px/1.2 var(--sans,Arial,sans-serif);letter-spacing:.01em;
+  background:var(--case-accent);color:#101b1d;text-decoration:none;
+  box-shadow:0 3px 12px #0003;transition:filter .18s,transform .18s;
+}
+body.case-page.viewing-relic .site-header .project-home{color:#241a0c}
+@media(hover:hover){body.case-page .site-header .project-home:hover{filter:brightness(1.1);transform:translateY(-2px)}}
+body.case-page .site-header .project-home:active{transform:translateY(1px)}
+body.case-page .site-header .project-home:focus-visible{outline:2px solid var(--case-accent);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){body.case-page .site-header .project-home:is(:hover,:active){transform:none}}
+@media(max-width:1050px){body.case-page .site-header .project-home{padding:0 12px}}
+@media(max-width:360px){body.case-page .site-header .project-home{padding:0 8px}}
 body.case-page .case-lead{padding-top:112px}
 body.case-page .case-lead-compact{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:30px;padding-bottom:12px}
 body.case-page .case-lead-compact h1{font-size:46px;margin-bottom:8px}
@@ -3926,7 +3939,6 @@ body.case-page.reading-polish .case-lead-compact h1{font-size:46px}
 @media(max-width:760px){body.case-page.reading-polish .case-lead-compact{padding-top:120px}}
 
 body.case-page .site-header{grid-template-columns:minmax(140px,1fr) auto auto auto}
-body.case-page .site-header .project-home{grid-column:2;grid-row:1}
 body.case-page .site-header nav{grid-column:3}
 body.case-page .site-header .project-code{grid-column:4}
 body.case-page .case-live-lab .proof-copy>*,body.case-page .case-live-lab #ink-recognition-lab{opacity:1!important;visibility:visible!important;transform:none!important}
