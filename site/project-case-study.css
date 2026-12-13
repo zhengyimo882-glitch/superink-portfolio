@@ -193,3 +193,52 @@ body.case-page:not(.case-immersive) .case-video .video-play{top:22%}
 body.case-page.reading-polish .case-lead-compact .case-facts{padding:12px 16px}
 @media(max-width:1050px){body.case-page .site-header{grid-template-columns:minmax(90px,1fr) auto auto auto;gap:8px}body.case-page .site-header nav{grid-column:1/-1;grid-row:2}body.case-page .project-menu-toggle{grid-column:3;grid-row:1}body.case-page .site-header .project-home{font-size:13px}}
 @media(max-width:420px){body.case-page .site-header .identity .seal{display:none}body.case-page .site-header .identity strong{font-size:12px}}
+
+.system-map{margin:32px 0;padding:24px;background:var(--case-surface);border:1px solid var(--case-line);border-radius:12px}
+.system-map figcaption{color:var(--case-accent);font-size:16px;font-weight:600;margin-bottom:20px}
+.flow-row,body .system-map .case-pipeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;border:0;background:none;overflow:visible}
+body .system-map .case-pipeline{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 20px}
+.system-map button,.system-map .case-pipeline li{position:relative;color:var(--case-text);border:1px solid var(--case-line);border-radius:6px;background:#080e143b;font:inherit;font-size:14px;line-height:1.55;padding:12px 6px;overflow-wrap:anywhere}
+.system-map button{cursor:pointer;min-height:44px}
+.system-map .case-pipeline li{padding:16px}
+.system-map button:hover,.system-map button:focus-visible{border-color:var(--case-accent)}
+.system-map button[aria-pressed=true]{background:var(--case-accent);color:#19160f}
+.flow-row button:not(:last-child)::after,.system-map .case-pipeline li:not(:last-child)::after{content:'→';position:absolute;inset:50% -27px auto auto;width:26px;opacity:1;background:none;transform:translateY(-50%);text-align:center;color:var(--case-accent);font-size:18px;pointer-events:none}
+.flow-row button:nth-child(5)::after{content:'⇄'}
+.flow-layers,.flow-detail{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--case-line);padding-top:18px;color:var(--case-muted);font-size:15px;line-height:1.65}
+.flow-layers strong{display:block;color:var(--case-accent)}
+.flow-detail{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 32px}
+.flow-detail button{color:var(--case-accent);padding:6px 10px;margin-left:4px}
+.system-map>p{margin:12px 0 0}
+@media(max-width:1050px){
+ .flow-row{grid-template-columns:1fr 1fr 1fr}
+ .flow-row button:nth-child(3)::after{content:'↓';inset:auto auto -27px 50%;transform:translateX(-50%);line-height:26px}
+ .flow-row button:nth-child(4){grid-column:3;grid-row:2}
+ .flow-row button:nth-child(5){grid-column:2;grid-row:2}
+ .flow-row button:nth-child(4)::after,.flow-row button:nth-child(5)::after{inset:50% auto auto -27px}
+ .flow-row button:nth-child(4)::after{content:'←'}
+ body .system-map .case-pipeline{grid-template-columns:1fr}
+ .system-map .case-pipeline li:not(:last-child)::after{content:'↓';inset:auto auto -27px 50%;transform:translateX(-50%);line-height:26px}
+}
+@media(max-width:760px){
+ body.case-page:not(.case-immersive) .case-lead{padding:98px 0 8px;gap:0}
+ body.case-page:not(.case-immersive) .case-lead h1{font-size:clamp(32px,8vw,42px);margin-bottom:8px}
+ body.case-page:not(.case-immersive) .case-lead .case-pitch{font-size:18px;line-height:1.35;margin-bottom:8px}
+ .case-lead .case-actions{gap:0 14px}
+ .case-lead .case-actions a{font-size:13px}
+ .case-lead .case-actions a[href="#case-system"]{display:none}
+ .case-lead .case-lab-link{margin:6px 0;padding:5px 10px}
+ .case-lead .case-lab-link span{display:none}
+ body.case-page:not(.case-immersive) .case-video{padding:16px 0;gap:12px}
+ body.case-page:not(.case-immersive) .case-video>:is(.video-column,.rr-video){grid-row:1}
+ body.case-page:not(.case-immersive) .case-video-heading{grid-row:2}
+ body.case-page:not(.case-immersive) .case-video .rr-youtube-link{grid-row:3}
+ body.case-page .mobile-context{padding:20px 0 28px}
+ .mobile-context .case-facts{gap:14px}
+ .system-map{padding:16px}
+ .flow-layers{grid-template-columns:1fr}
+ .flow-row{grid-template-columns:1fr;gap:22px}
+ .flow-row button:nth-child(n){grid-column:auto;grid-row:auto}
+ .flow-row button:not(:last-child)::after{content:'↓';inset:auto auto -23px 50%;transform:translateX(-50%);line-height:22px}
+ .flow-row button:nth-child(5)::after{content:'⇅'}
+}

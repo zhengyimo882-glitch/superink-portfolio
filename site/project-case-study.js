@@ -40,7 +40,7 @@
       [t('02 / A small inventory creates a choice', '02 / 背包越小，越需要取舍'), t('Unlimited carrying removes the reason to compare discoveries.', '如果所有东西都能带走，玩家就不必考虑哪件更值得留下。'), t('The playable slice uses a carry capacity of two and connects loot to restoration and appraisal.', '当前版本最多携带两件古物，带回店后可以继续清理和鉴定。'), t('Tradeoff: each item matters more, while repeated trips can become friction. This needs playtesting.', '需要验证：限量携带让选择更重要，但频繁往返会不会变成重复劳动？')]
     ],
     evidence: t('Browser-playable exploration → extraction → restoration → appraisal → shop loop; six-state encounters; cone and occlusion checks. Key scenes were checked in-browser for blocking errors, with periodic mentor reviews.', '浏览器版本已打通探索、撤离、清理、鉴定和店铺流程，并实现灵异遭遇、光照范围与墙体遮挡检测。我在浏览器中检查了关键场景是否能正常推进，也定期接受导师评审。'),
-    iteration: t('When stock assets failed to match style and perspective, I built a repeatable brief → style control → cleanup → unification → in-engine check pipeline.', '现成素材的风格和透视难以统一，因此我重新整理了美术流程：先明确需求与风格，再处理素材，最后放进引擎检查整体效果。'),
+    iteration: t('Stock assets used different perspectives, so props looked out of place in the shop. I set a shared art brief and checked cleaned assets in the game scene before reusing the process for other props.', '现成素材的透视不一致，放进店铺后显得突兀。我先统一风格与透视要求，清理素材后放回游戏场景检查，再把这套流程用于其他道具。'),
     next: t('Next validation: can first-time players explain what they can keep by leaving, and identify the clue that made them stay? The full seven-tomb campaign remains outside the demonstrated slice.', '接下来想通过试玩确认：新玩家是否知道现在撤离能带走什么，又是什么让他们决定继续？目前展示的是核心流程，尚未实现完整的七座墓穴。'),
     watch: t('Watch for the light cone, room visibility, item decisions and the return to appraisal.', '可以留意手电如何照亮房间、玩家如何选择古物，以及回店后的鉴定过程。')
   } : {
@@ -64,7 +64,7 @@
       [t('02 / Reward clarity, preserve FPS skill', '02 / 画得好有优势，射击技巧仍然重要'), t('Drawing competes with aiming, movement and attention during combat.', '战斗中停下来画画，会占用瞄准和移动的时间，也可能打断射击节奏。'), t('Use predefined patterns and temporary weapons. The design targets efficiency and reliability rather than extreme damage differences.', '采用预设图案和限时武器，让熟练绘画主要提升生成效率与武器稳定性，避免仅靠绘画分数拉开过大的伤害差距。'), t('Tradeoff: bounded creation is easier to read, but drawing time and failure feedback still need tuning.', '取舍：预设图案限制了自由度，但更容易学习。画一次需要多久、失败后如何恢复，还需要继续调整。')]
     ],
     evidence: t('Eight authored Unity EditMode cases cover exact, noisy, incomplete and misplaced drawings. Manual playtests check the connected combat behavior. These are functional checks, not a measured recognition accuracy or latency benchmark.', '我编写了八个 Unity EditMode 测试，检查准确、带干扰、缺少笔画和位置偏移的图案，并通过手动试玩检查战斗流程。目前验证的是功能是否正常，还没有正式统计识别准确率或延迟。'),
-    iteration: t('The prototype connects deterministic recognition to Enhanced / Normal / Unstable outcomes, turning input quality into a weapon-state decision rather than a standalone drawing score.', '识别结果已接入强化、普通和不稳定三种武器状态。画得好不好，会体现在武器的使用表现上，而不只是一个分数。'),
+    iteration: t('My first plan included multiplayer and a full roster. After mentor feedback, I cut both and built one playable loop. I could then check whether a rough sketch still let the player return to action.', '最初的方案包含联机和完整角色阵容。和导师讨论后，我删去这两项，先打通单人流程，这样就能实际检查玩家画得不够准确时，能否继续操作。'),
     next: t('Next validation: measure drawing-to-equip time, rejection patterns and recovery after a failed drawing under combat pressure. Use those observations to tune thresholds and feedback.', '接下来会记录战斗中从落笔到装备武器的耗时、哪些图案容易识别失败，以及失败后多久能回到战斗，再调整识别阈值和提示。'),
     watch: t('Watch for drawing input, weapon creation and the transition back into shooting.', '重点观察绘画输入、武器生成，以及切回射击的衔接。')
   };
@@ -76,14 +76,19 @@
   const skip=document.createElement('a');skip.className='case-skip';skip.href='#case-overview';skip.textContent=t('Skip to project content','跳转到项目内容');document.body.prepend(skip);
   lead.innerHTML = `<p class="case-eyebrow">${data.tag}</p><h1>${data.name}</h1><p class="case-pitch">${data.pitch}</p><p class="case-intro">${data.intro}</p><dl class="case-facts">${[[t('ROLE / TEAM','职责 / 团队'),data.role+' · '+t('1 person','1 人')],[t('DEVELOPMENT','开发时间'),data.period],[t('ENGINE / TOOLS','引擎 / 工具'),data.stack],[t('SCOPE','范围'),data.scope]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><div class="case-actions"><a class="case-primary" href="#${video.id}">${t('Watch gameplay','观看实机')} ↓</a><a href="#case-system">${t('Technical breakdown','技术拆解')} ↓</a><a href="${experienceURL}">${t('Interactive experience','进入互动体验')} ↗</a></div>`;
   const study = document.createElement('section'); study.className = 'case-section case-study';
-  study.innerHTML = `<section id="case-system" class="case-chapter"><p class="case-eyebrow">02 / ${t('SYSTEMS & OWNERSHIP','系统与职责')}</p><h2>${data.systemTitle}</h2><p class="case-intro">${data.systemIntro}</p><ol class="case-pipeline">${data.steps.map(([a,b],i)=>`<li><span>0${i+1}</span><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol><div class="case-ownership"><h3>${t('What I built','我负责的内容')}</h3><p>${data.own}</p><p>${data.boundary}</p></div></section><section id="case-decisions" class="case-chapter"><p class="case-eyebrow">03 / ${t('DESIGN TRADEOFFS','设计取舍')}</p><h2>${t('The choices behind the prototype.','开发中做过哪些取舍？')}</h2><div class="case-decisions">${data.decisions.map(([a,b,c,d])=>`<article><h3>${a}</h3><dl><dt>${t('Problem','问题')}</dt><dd>${b}</dd><dt>${t('Decision','决策')}</dt><dd>${c}</dd><dt>${t('Cost / open question','取舍与待验证问题')}</dt><dd>${d}</dd></dl></article>`).join('')}</div></section><section id="case-validation" class="case-chapter"><p class="case-eyebrow">04 / ${t('VALIDATION & ITERATION','验证与迭代')}</p><h2>${t('What the prototype demonstrates.','做到了哪一步，还要验证什么？')}</h2><div class="case-validation"><article><h3>${t('Implemented & checked','已实现与验证')}</h3><p>${data.evidence}</p></article><article><h3>${t('Iteration','迭代')}</h3><p>${data.iteration}</p></article><article><h3>${t('Next validation','下一步验证')}</h3><p>${data.next}</p></article></div></section>`;
+  study.innerHTML = `<section id="case-system" class="case-chapter"><p class="case-eyebrow">02 / ${t('SYSTEMS & OWNERSHIP','系统与职责')}</p><h2>${data.systemTitle}</h2><p class="case-intro">${data.systemIntro}</p><ol class="case-pipeline">${data.steps.map(([a,b],i)=>`<li><span>0${i+1}</span><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol><div class="case-ownership"><h3>${t('What I built','我负责的内容')}</h3><p>${data.own}</p><p>${data.boundary}</p></div></section><section id="case-decisions" class="case-chapter"><p class="case-eyebrow">03 / ${t('DESIGN TRADEOFFS','设计取舍')}</p><h2>${t('The choices behind the prototype.','开发中做过哪些取舍？')}</h2><div class="case-decisions">${data.decisions.map(([a,b,c,d])=>`<article><h3>${a}</h3><dl><dt>${t('Problem','问题')}</dt><dd>${b}</dd><dt>${t('Decision','决策')}</dt><dd>${c}</dd><dt>${t('Cost / open question','取舍与待验证问题')}</dt><dd>${d}</dd></dl></article>`).join('')}</div></section><section id="case-validation" class="case-chapter"><p class="case-eyebrow">04 / ${t('VALIDATION & ITERATION','验证与迭代')}</p><h2>${t('What the prototype demonstrates.','做到了哪一步，还要验证什么？')}</h2><div class="case-validation"><article><h3>${t('Implemented & checked','已实现与验证')}</h3><p>${data.evidence}</p></article><article><h3>${relic?t('Iteration · Art direction','迭代 · 美术方向'):t('Iteration · Prototype scope','迭代 · 原型范围')}</h3><p>${data.iteration}</p></article><article><h3>${t('Next validation','下一步验证')}</h3><p>${data.next}</p></article></div></section>`;
   root.prepend(lead); lead.after(video); video.after(study);
   let demo;
   if (relic) {
     const url = window.RELIC_CONFIG?.links.demoUrl;
     if (url && /^https:\/\//.test(url)) {
       demo = document.createElement('a'); demo.href=url; demo.target='_blank'; demo.rel='noopener';
-      demo.textContent=t('Play the prototype ↗','试玩原型 ↗');lead.querySelector('.case-actions').append(demo);
+      demo.textContent=t('Play in browser ↗','直接试玩 ↗');
+      demo.className='case-primary';
+      const actions=lead.querySelector('.case-actions');
+      actions.querySelector('.case-primary').classList.remove('case-primary');
+      actions.lastElementChild.remove();
+      actions.prepend(demo);
     }
   }
   video.classList.add('case-video');
@@ -164,6 +169,74 @@
     callout.innerHTML=`<strong>${t('Live 5-Step Recognition Lab','实时五步识别实验室')}</strong><span>${t('Draw, then inspect capture → normalize → resample → compare → tier.','亲手绘制，查看采集、归一化、重采样、匹配和分级。')}</span>`;
     copy.append(callout);
     const labNav=document.createElement('a');labNav.href='#case-lab';labNav.textContent=t('Live Lab','识别实验室');nav.insertBefore(labNav,nav.querySelector('a[href="#case-decisions"]'));
+  }
+  if(!immersive){
+    const system=study.querySelector('#case-system');
+    const diagram=document.createElement('figure');
+    diagram.className='system-map';
+    const heading=document.createElement('figcaption');
+    heading.textContent=relic?t('Encounter states · Select a state to inspect its transitions','遭遇状态图 · 选择状态查看触发条件'):t('System architecture · Unity / C#','系统架构 · Unity / C#');
+    diagram.append(heading);
+    if(relic){
+      // Mirrors TombEncounterSystem.takeCritical, placeCritical and updatePlayerPosition.
+      const states=['Dormant','Remembering','Following','Manifesting','Appeased','Provoked'];
+      const names=['沉寂','记忆','跟随','显现','平息','激怒'];
+      const label=i=>t(states[i],names[i]+' · '+states[i]);
+      const edges=[
+        [[1,t('Take the offering for the first time','首次取走关键供品')]],
+        [[2,t('Move far enough away or place it in the wrong slot','带离原位一定距离，或放错位置')],[0,t('Return it to the original slot early','提前放回原位')]],
+        [[3,t('Enter the return corridor','进入回程走廊')],[0,t('Return it before the apparition appears','显现前放回原位')]],
+        [[4,t('Return it to its original slot to unlock the exit','放回原位，解锁出口')]],
+        [[5,t('Take it again and the exit locks','再次取走，出口重新锁定')]],
+        [[4,t('Put it back to reopen the exit','重新放回原位，再次解锁出口')]]
+      ];
+      const row=document.createElement('div');row.className='flow-row';
+      const detail=document.createElement('div');detail.className='flow-detail';detail.setAttribute('aria-live','polite');
+      const controls=states.map((state,i)=>{
+        const b=document.createElement('button');b.type='button';b.textContent=label(i);
+        b.addEventListener('click',()=>select(i));row.append(b);return b;
+      });
+      function select(i){
+        controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+        detail.replaceChildren();
+        for(const [to,trigger] of edges[i]){
+          const line=document.createElement('div');
+          const target=document.createElement('button');target.type='button';
+          target.textContent='→ '+label(to);
+          target.addEventListener('click',()=>{select(to);controls[to].focus({preventScroll:true});});
+          line.append(trigger+' ',target);detail.append(line);
+        }
+      }
+      diagram.append(row,detail);
+      const note=document.createElement('p');
+      note.textContent=t('Return the offering early and the encounter resets. Return it after the apparition appears and the exit opens.','提前归还供品会重置遭遇。等它显现后再归还，出口才会打开。');
+      diagram.append(note);select(1);
+      system.querySelector('.case-ownership').after(diagram);
+    }else{
+      const pipeline=system.querySelector('.case-pipeline');
+      pipeline.before(diagram);
+      diagram.append(pipeline);
+      const layers=document.createElement('div');layers.className='flow-layers';
+      for(const [title,description] of [
+        [t('My code · Unity / C#','个人实现 · Unity / C#'),t('Pattern match + ink budget → item factory → inventory adapter','图案匹配 + 墨水预算 → 物品工厂 → 背包适配层')],
+        [t('Akila FPS Framework','Akila FPS 框架'),t('Movement + camera → first-person controls','移动 + 镜头 → 第一人称操作')]
+      ]){
+        const layer=document.createElement('div'),titleEl=document.createElement('strong');
+        titleEl.textContent=title;layer.append(titleEl,description);layers.append(layer);
+      }
+      diagram.append(layers);
+    }
+    const more=document.createElement('div');more.className='case-section mobile-context';
+    video.after(more);
+    const small=matchMedia('(max-width:760px)');
+    const fragments=[...lead.querySelectorAll('.case-intro,.case-facts,.case-draw-preview')].map(el=>{
+      const slot=document.createComment('desktop position');el.before(slot);return {el,slot};
+    });
+    function arrange(){
+      more.hidden=!small.matches;
+      for(const {el,slot} of fragments)small.matches?more.append(el):slot.after(el);
+    }
+    small.addEventListener('change',arrange);arrange();
   }
   if(immersive)window.layoutProjectExperience?.({root,lead,study,video,experience,end,nav,relic,t,experienceId});
   document.querySelector('.identity > span > small').textContent=data.name+' · '+(immersive?t('INTERACTIVE','互动展示'):t('CASE STUDY','项目复盘'));
