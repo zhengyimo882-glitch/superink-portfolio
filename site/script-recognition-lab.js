@@ -507,6 +507,17 @@
     result.dataset.tier = tier.id;
     gradeOutput.textContent = tier.grade;
     scoreOutput.textContent = String(analysis.score);
+    if (document.documentElement.dataset.project === 'superink') {
+      const zh = document.documentElement.lang.startsWith('zh');
+      const outcome = {
+        a: ['Reliable weapon','稳定武器','Take the shot you planned. The clean pattern gives you a steady weapon.','图案准确，武器稳定。可以按原计划推进射击。'],
+        b: ['Standard weapon','普通武器','Your weapon is ready. Aim and fire as usual.','武器可以正常使用，瞄准后即可射击。'],
+        c: ['Unstable weapon','不稳定武器','You can still fire. If you have time behind cover, consider drawing again.','仍然可以射击。如果掩体后还有时间，可以考虑重画。'],
+        d: ['Failed creation','生成失败','No weapon formed. Find cover and redraw before the enemy closes in.','没有生成武器。先找掩体，趁敌人逼近前重新绘制。']
+      }[tier.id];
+      tier.name = outcome[zh ? 1 : 0];
+      tier.description = outcome[zh ? 3 : 2];
+    }
     resultName.textContent = tier.name;
     resultDescription.textContent = tier.description;
     void result.offsetWidth;
